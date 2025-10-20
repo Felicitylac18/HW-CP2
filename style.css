@@ -1,0 +1,77 @@
+:root{
+  --bg:#0f172a;          /* slate-900 */
+  --card:#111827;        /* gray-900 */
+  --text:#e5e7eb;        /* gray-200 */
+  --muted:#9ca3af;       /* gray-400 */
+  --border:#1f2937;      /* gray-800 */
+  --accent:#60a5fa;      /* blue-400 */
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif}
+
+.page-header{
+  padding:20px 16px;
+  border-bottom:1px solid var(--border);
+}
+.page-header h1{margin:0;font-size:24px;letter-spacing:.3px}
+
+main{max-width:1100px;margin:18px auto;padding:0 16px}
+
+.product-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap:16px;
+}
+
+/* Card */
+.product-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow: none;
+  transform: translateZ(0) scale(1);          /* enables GPU accel */
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  display:flex;
+  flex-direction:column;
+}
+
+.product-card:hover{
+  transform: scale(1.03);
+  box-shadow: var(--shadow);
+  border-color: rgba(96,165,250,.5);          /* subtle blue glow */
+}
+
+.product-img{
+  aspect-ratio: 4 / 3;
+  width:100%;
+  object-fit:cover;
+  background:#0b1220;
+}
+
+.product-body{
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.product-name{
+  margin:0;
+  font-weight:600;
+  line-height:1.2;
+}
+
+.product-price{
+  margin:0;
+  color:var(--accent);
+  font-weight:700;
+  white-space:nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Helper text (optional) */
+.note{color:var(--muted);font-size:14px;margin-top:10px}
